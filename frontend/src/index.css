@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   🍠 薯信链 - 全局样式（移动端优先 · 农业科技风格）
+   ============================================================ */
+
+/* ---- 基础 ---- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8faf9;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- 通用工具类 ---- */
+@layer components {
+  /* 卡片容器 */
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-gray-100/80;
+  }
+
+  /* 卡片内边距 */
+  .card-padded {
+    @apply bg-white rounded-2xl shadow-card border border-gray-100/80 p-4;
+  }
+
+  /* 节标题 */
+  .section-title {
+    @apply text-xs font-bold text-gray-400 uppercase tracking-widest mb-2;
+  }
+
+  /* 大数字（传感器数值等） */
+  .metric-value {
+    @apply text-2xl font-extrabold tracking-tight leading-none;
+  }
+
+  /* 标签文字 */
+  .metric-label {
+    @apply text-2xs text-gray-400 font-medium;
+  }
+
+  /* 单位文字 */
+  .metric-unit {
+    @apply text-xs text-gray-400 font-medium;
+  }
+}
+
+/* ---- 横向滚动容器 ---- */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+}
+.scroll-x > * {
+  scroll-snap-align: start;
+}
+
+/* ---- 趋势条动画 ---- */
+@keyframes trend-in {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.trend-bar {
+  animation: trend-in 0.4s ease-out both;
+  transform-origin: bottom;
+}
